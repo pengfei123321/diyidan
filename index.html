@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>图片字幕生成器</h1>
+        
+        <div class="controls">
+            <div class="control-group file-input">
+                <label for="imageUpload" class="custom-file-upload">
+                    选择文件
+                </label>
+                <input type="file" id="imageUpload" accept="image/*">
+                <span id="fileName">未选择文件</span>
+            </div>
+
+            <div class="control-row">
+                <div class="control-group">
+                    <label>字幕高度(px):</label>
+                    <input type="number" id="subtitleHeight" value="40">
+                </div>
+                <div class="control-group">
+                    <label>字体样式:</label>
+                    <select id="fontFamily">
+                        <option value="sans-serif">默认 (无衬线)</option>
+                        <option value="'Microsoft YaHei', '微软雅黑', sans-serif">微软雅黑</option>
+                        <option value="'SimSun', '宋体', serif">宋体</option>
+                        <option value="'SimHei', '黑体', sans-serif">黑体</option>
+                        <option value="'KaiTi', '楷体', serif">楷体</option>
+                        <option value="'Arial', sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="monospace">等宽字体</option>
+                        <option value="cursive">手写体</option>
+                        <option value="fantasy">装饰体</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>字体大小(px):</label>
+                    <input type="number" id="fontSize" value="20">
+                </div>
+                <div class="control-group">
+                    <label>字体颜色:</label>
+                    <input type="color" id="fontColor" value="#ffffff">
+                </div>
+                <div class="control-group">
+                    <label>轮廓颜色:</label>
+                    <input type="color" id="outlineColor" value="#000000">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <textarea id="subtitleText" rows="5" placeholder="在此输入字幕，每一行对应一张切片...&#10;第一行&#10;第二行&#10;..."></textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="generateBtn" class="btn btn-primary">生成字幕图片</button>
+                <button id="saveBtn" class="btn btn-success">保存图片</button>
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <canvas id="previewCanvas"></canvas>
+            <!-- 隐藏的 img 标签用于保存原始上传的图片 -->
+            <img id="sourceImage" style="display: none;">
+        </div>
+
+        <div class="footer-stats">
+            生成字幕图片总次数: <span id="generateCount">0</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
